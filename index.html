@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSec Toolkit | Hacker-Style Security Tools</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/hacker-theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="matrix-bg"></div>
+    <div class="scan-line"></div>
+    
+    <!-- Glitch Header -->
+    <header class="glitch-header">
+        <div class="container">
+            <h1 class="glitch" data-text="CYBERSEC TOOLKIT">CYBERSEC TOOLKIT</h1>
+            <p class="subtitle">Professional Cybersecurity Tools for Ethical Hackers</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="terminal-nav">
+        <div class="container">
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> DASHBOARD</a>
+                <a href="pages/phishing.html"><i class="fas fa-fish"></i> PHISHING DETECTOR</a>
+                <a href="pages/scanner.html"><i class="fas fa-search"></i> VULNERABILITY SCANNER</a>
+                <a href="pages/iptracker.html"><i class="fas fa-map-marker-alt"></i> IP TRACKER</a>
+            </div>
+            <div class="system-status">
+                <span class="status-dot online"></span>
+                <span class="status-text">SYSTEM ONLINE</span>
+                <span class="time-display" id="hackerTime">23:59:59</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="container">
+        <div class="dashboard-grid">
+            <!-- Welcome Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-terminal"></i> WELCOME, OPERATOR</h2>
+                    <div class="card-buttons">
+                        <span class="cmd-btn red"></span>
+                        <span class="cmd-btn yellow"></span>
+                        <span class="cmd-btn green"></span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="typewriter">
+                        <p>> Initializing security protocols...</p>
+                        <p>> Loading threat intelligence modules...</p>
+                        <p>> Establishing secure connection...</p>
+                        <p>> System ready for cybersecurity operations.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Threats Blocked Today</h3>
+                            <p class="stat-number" id="threatsCount">1,247</p>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-globe"></i>
+                            <h3>Active Scans</h3>
+                            <p class="stat-number" id="activeScans">42</p>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-user-secret"></i>
+                            <h3>Anonymized Users</h3>
+                            <p class="stat-number" id="anonUsers">3,891</p>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-bolt"></i>
+                            <h3>System Uptime</h3>
+                            <p class="stat-number" id="uptime">99.8%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="terminal-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-fish"></i> PHISHING DETECTOR</h2>
+                </div>
+                <div class="card-content">
+                    <p>Analyze URLs for phishing attempts using heuristic analysis and reputation checks.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real-time URL analysis</li>
+                        <li><i class="fas fa-check"></i> Reputation API integration</li>
+                        <li><i class="fas fa-check"></i> Risk scoring system</li>
+                    </ul>
+                    <a href="pages/phishing.html" class="hacker-btn">
+                        <i class="fas fa-play"></i> LAUNCH TOOL
+                    </a>
+                </div>
+            </div>
+
+            <div class="terminal-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-radar"></i> VULNERABILITY SCANNER</h2>
+                </div>
+                <div class="card-content">
+                    <p>Passive security scanner for educational purposes. No illegal scanning.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> HTTPS security checks</li>
+                        <li><i class="fas fa-check"></i> Header analysis</li>
+                        <li><i class="fas fa-check"></i> Port simulation</li>
+                    </ul>
+                    <a href="pages/scanner.html" class="hacker-btn">
+                        <i class="fas fa-play"></i> LAUNCH TOOL
+                    </a>
+                </div>
+            </div>
+
+            <div class="terminal-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> IP TRACKER</h2>
+                </div>
+                <div class="card-content">
+                    <p>Geolocation and network information lookup for IP addresses.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real-time geolocation</li>
+                        <li><i class="fas fa-check"></i> ISP information</li>
+                        <li><i class="fas fa-check"></i> Interactive map</li>
+                    </ul>
+                    <a href="pages/iptracker.html" class="hacker-btn">
+                        <i class="fas fa-play"></i> LAUNCH TOOL
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> RECENT ACTIVITY</h2>
+                </div>
+                <div class="card-content">
+                    <div class="activity-log">
+                        <div class="log-entry">
+                            <span class="log-time">[12:34:56]</span>
+                            <span class="log-type info">INFO</span>
+                            <span class="log-msg">Phishing scan completed: example.com - CLEAN</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:33:21]</span>
+                            <span class="log-type warning">WARN</span>
+                            <span class="log-msg">Security headers missing on: test-site.dev</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:30:45]</span>
+                            <span class="log-type success">OK</span>
+                            <span class="log-msg">IP lookup successful: 192.168.1.1</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:28:12]</span>
+                            <span class="log-type danger">ALERT</span>
+                            <span class="log-msg">Suspicious URL detected: login-secure.verify.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="terminal-footer">
+        <div class="container">
+            <p><i class="fas fa-exclamation-triangle"></i> WARNING: This toolkit is for educational and authorized security testing only.</p>
+            <p class="copyright">© 2026 CyberSec Toolkit | Built with <i class="fas fa-heart"></i> by HasbeeJay & RaheemFX</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
