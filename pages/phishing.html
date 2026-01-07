@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detector | CyberSec Toolkit</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/hacker-theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="scan-line"></div>
+    
+    <header class="glitch-header">
+        <div class="container">
+            <h1 class="glitch" data-text="PHISHING DETECTOR">PHISHING DETECTOR</h1>
+            <p class="subtitle">URL Legitimacy Checker & Threat Analysis</p>
+        </div>
+    </header>
+
+    <nav class="terminal-nav">
+        <div class="container">
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-home"></i> DASHBOARD</a>
+                <a href="phishing.html" class="active"><i class="fas fa-fish"></i> PHISHING DETECTOR</a>
+                <a href="scanner.html"><i class="fas fa-search"></i> VULNERABILITY SCANNER</a>
+                <a href="iptracker.html"><i class="fas fa-map-marker-alt"></i> IP TRACKER</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-grid">
+            <!-- Input Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-search"></i> ANALYZE URL</h2>
+                    <div class="card-buttons">
+                        <span class="cmd-btn red"></span>
+                        <span class="cmd-btn yellow"></span>
+                        <span class="cmd-btn green"></span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="input-group">
+                        <label for="urlInput" class="input-label">Enter URL to analyze:</label>
+                        <input type="text" id="urlInput" class="terminal-input" 
+                               placeholder="https://example.com" 
+                               value="https://">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Detection Methods:</label>
+                        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="checkHeuristic" checked> Heuristic Analysis
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="checkReputation" checked> Reputation Check
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="checkSSL" checked> SSL/TLS Verification
+                            </label>
+                        </div>
+                    </div>
+                    <button id="analyzeBtn" class="hacker-btn">
+                        <i class="fas fa-play"></i> ANALYZE URL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-bar"></i> ANALYSIS RESULTS</h2>
+                </div>
+                <div class="card-content">
+                    <div id="resultsContainer" class="results-container" style="display: none;">
+                        <div class="risk-score">
+                            <h3>RISK SCORE</h3>
+                            <div class="risk-meter">
+                                <div id="riskFill" class="risk-fill" style="width: 0%;"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                                <span>SAFE</span>
+                                <span>SUSPICIOUS</span>
+                                <span>PHISHING</span>
+                            </div>
+                        </div>
+                        
+                        <div id="verdict" class="verdict" style="display: none;"></div>
+                        
+                        <div id="detailsSection" style="display: none;">
+                            <h3><i class="fas fa-list"></i> DETAILED ANALYSIS</h3>
+                            <div id="analysisDetails"></div>
+                        </div>
+                        
+                        <div id="apiResults" style="display: none; margin-top: 2rem;">
+                            <h3><i class="fas fa-database"></i> REPUTATION DATA</h3>
+                            <div id="reputationData"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="loading" class="loading" style="display: none;">
+                        Analyzing URL... <span></span>
+                    </div>
+                    
+                    <div id="errorMessage" class="verdict dangerous" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Recent Scans -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> RECENT SCANS</h2>
+                </div>
+                <div class="card-content">
+                    <div class="activity-log">
+                        <div class="log-entry">
+                            <span class="log-time">[12:45:23]</span>
+                            <span class="log-type success">SAFE</span>
+                            <span class="log-msg">google.com</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:42:11]</span>
+                            <span class="log-type warning">SUSP</span>
+                            <span class="log-msg">login-verify.net</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:38:45]</span>
+                            <span class="log-type danger">PHISH</span>
+                            <span class="log-msg">secure-paypal.xyz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="terminal-footer">
+        <div class="container">
+            <p><i class="fas fa-exclamation-triangle"></i> IMPORTANT: This tool is for educational purposes. Always verify with multiple sources.</p>
+        </div>
+    </footer>
+
+    <script src="../js/phishing.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!-- File: pages/iptracker.html (Working Version) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Tracker | CyberSec Toolkit</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/hacker-theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="scan-line"></div>
+    
+    <header class="glitch-header">
+        <div class="container">
+            <h1 class="glitch" data-text="IP TRACKER">IP TRACKER</h1>
+            <p class="subtitle">Geolocation & Network Intelligence</p>
+        </div>
+    </header>
+
+    <nav class="terminal-nav">
+        <div class="container">
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-home"></i> DASHBOARD</a>
+                <a href="phishing.html"><i class="fas fa-fish"></i> PHISHING DETECTOR</a>
+                <a href="scanner.html"><i class="fas fa-search"></i> VULNERABILITY SCANNER</a>
+                <a href="iptracker.html" class="active"><i class="fas fa-map-marker-alt"></i> IP TRACKER</a>
+            </div>
+            <div class="system-status">
+                <span class="status-dot online"></span>
+                <span class="status-text">GPS ACTIVE</span>
+                <span id="currentIP" class="time-display">IP: Loading...</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-grid">
+            <!-- IP Input Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-search-location"></i> IP LOOKUP</h2>
+                    <div class="card-buttons">
+                        <span class="cmd-btn red"></span>
+                        <span class="cmd-btn yellow"></span>
+                        <span class="cmd-btn green"></span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="input-group">
+                        <label for="ipInput" class="input-label">Enter IP Address:</label>
+                        <input type="text" id="ipInput" class="terminal-input" 
+                               placeholder="e.g., 8.8.8.8 or leave empty for your IP"
+                               value="">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Lookup Options:</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="optionGeolocation" checked> 
+                                <i class="fas fa-globe"></i> Geolocation Data
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="optionISP" checked> 
+                                <i class="fas fa-network-wired"></i> ISP & Network Info
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="optionThreat" checked> 
+                                <i class="fas fa-shield-alt"></i> Threat Intelligence
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="optionMap" checked> 
+                                <i class="fas fa-map"></i> Interactive Map
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                        <button id="trackBtn" class="hacker-btn">
+                            <i class="fas fa-satellite"></i> TRACK IP
+                        </button>
+                        <button id="myLocationBtn" class="hacker-btn" style="background: rgba(0,170,255,0.1); border-color: #00aaff;">
+                            <i class="fas fa-location-crosshairs"></i> MY IP
+                        </button>
+                        <button id="randomIPBtn" class="hacker-btn" style="background: rgba(0,255,136,0.1); border-color: #00ff88;">
+                            <i class="fas fa-random"></i> RANDOM IP
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-info-circle"></i> IP INFORMATION</h2>
+                    <div class="report-actions">
+                        <button id="exportDataBtn" class="hacker-btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;" disabled>
+                            <i class="fas fa-download"></i> EXPORT JSON
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="resultsContainer" class="results-container">
+                        <div style="text-align: center; padding: 2rem; color: #666;">
+                            <i class="fas fa-map-marker-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>No IP Data Loaded</h3>
+                            <p>Enter an IP address or click "MY IP" to start tracking</p>
+                        </div>
+                    </div>
+                    
+                    <div id="loading" class="loading" style="display: none;">
+                        <i class="fas fa-sync fa-spin"></i> Locating IP address...
+                    </div>
+                    
+                    <div id="errorMessage" class="verdict dangerous" style="display: none;"></div>
+                    
+                    <!-- Map Container (Initially Hidden) -->
+                    <div id="mapContainer" class="map-container" style="display: none; height: 300px; margin-top: 1.5rem;"></div>
+                    
+                    <!-- Map Controls -->
+                    <div id="mapControls" class="map-controls" style="display: none;">
+                        <button id="zoomInBtn" class="map-control-btn"><i class="fas fa-plus"></i> Zoom In</button>
+                        <button id="zoomOutBtn" class="map-control-btn"><i class="fas fa-minus"></i> Zoom Out</button>
+                        <button id="resetViewBtn" class="map-control-btn"><i class="fas fa-crosshairs"></i> Reset View</button>
+                        <button id="toggleSatelliteBtn" class="map-control-btn"><i class="fas fa-satellite"></i> Satellite</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Lookup Tools -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-bolt"></i> QUICK LOOKUP</h2>
+                </div>
+                <div class="card-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                        <button class="quick-ip-btn" data-ip="8.8.8.8">
+                            <i class="fas fa-search"></i>
+                            <span>Google DNS</span>
+                            <small>8.8.8.8</small>
+                        </button>
+                        <button class="quick-ip-btn" data-ip="1.1.1.1">
+                            <i class="fas fa-cloud"></i>
+                            <span>Cloudflare</span>
+                            <small>1.1.1.1</small>
+                        </button>
+                        <button class="quick-ip-btn" data-ip="208.67.222.222">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>OpenDNS</span>
+                            <small>208.67.222.222</small>
+                        </button>
+                        <button class="quick-ip-btn" data-ip="142.250.185.174">
+                            <i class="fas fa-google"></i>
+                            <span>Google</span>
+                            <small>142.250.185.174</small>
+                        </button>
+                        <button class="quick-ip-btn" data-ip="13.107.21.200">
+                            <i class="fas fa-windows"></i>
+                            <span>Microsoft</span>
+                            <small>13.107.21.200</small>
+                        </button>
+                        <button class="quick-ip-btn" data-ip="185.199.108.153">
+                            <i class="fas fa-code-branch"></i>
+                            <span>GitHub</span>
+                            <small>185.199.108.153</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IP History -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> LOOKUP HISTORY</h2>
+                    <button id="clearHistoryBtn" class="hacker-btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-trash"></i> CLEAR
+                    </button>
+                </div>
+                <div class="card-content">
+                    <div class="activity-log" id="ipHistory">
+                        <!-- History will be loaded from localStorage -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="terminal-footer">
+        <div class="container">
+            <p>
+                <i class="fas fa-eye-slash"></i> 
+                <strong>PRIVACY NOTICE:</strong> 
+                This tool uses public IP geolocation APIs. Your IP address may be logged by these services.
+                Consider using a VPN for enhanced privacy.
+            </p>
+            <p class="copyright">
+                Geolocation data accuracy varies by region and ISP. Not suitable for precise location tracking.
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/iptracker.js"></script>
+    
+    <style>
+        .quick-ip-btn {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            border-radius: 3px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #00ff00;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .quick-ip-btn:hover {
+            border-color: #ff003c;
+            background: rgba(255,0,60,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .quick-ip-btn i {
+            font-size: 1.5rem;
+            color: #ff003c;
+        }
+        
+        .quick-ip-btn span {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .quick-ip-btn small {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .info-card {
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+        }
+        
+        .info-card h4 {
+            color: #ff003c;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+        }
+        
+        .info-card p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .threat-level {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+        }
+        
+        .threat-low { background: rgba(0,255,136,0.2); color: #00ff88; }
+        .threat-medium { background: rgba(255,170,0,0.2); color: #ffaa00; }
+        .threat-high { background: rgba(255,0,60,0.2); color: #ff003c; }
+        
+        #currentIP {
+            font-family: 'Share Tech Mono', monospace;
+            color: #00ff00;
+        }
+        
+        .ip-type-badge {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+        }
+        
+        .ip-public { background: rgba(0,170,255,0.2); color: #00aaff; }
+        .ip-private { background: rgba(255,170,0,0.2); color: #ffaa00; }
+        .ip-reserved { background: rgba(0,255,136,0.2); color: #00ff88; }
+    </style>
+    
+    <script>
+        // Quick IP buttons functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const quickIpButtons = document.querySelectorAll('.quick-ip-btn');
+            quickIpButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const ip = this.getAttribute('data-ip');
+                    document.getElementById('ipInput').value = ip;
+                    document.getElementById('trackBtn').click();
+                });
+            });
+            
+            // My Location button
+            document.getElementById('myLocationBtn').addEventListener('click', function() {
+                document.getElementById('ipInput').value = '';
+                document.getElementById('trackBtn').click();
+            });
+            
+            // Random IP button
+            document.getElementById('randomIPBtn').addEventListener('click', function() {
+                const randomIP = generateRandomIP();
+                document.getElementById('ipInput').value = randomIP;
+                document.getElementById('trackBtn').click();
+            });
+            
+            // Clear history button
+            document.getElementById('clearHistoryBtn').addEventListener('click', function() {
+                const history = document.getElementById('ipHistory');
+                history.innerHTML = '<div class="log-entry"><span class="log-msg">History cleared</span></div>';
+            });
+            
+            // Map controls
+            document.getElementById('zoomInBtn').addEventListener('click', function() {
+                if (window.currentMap) {
+                    window.currentMap.zoomIn();
+                }
+            });
+            
+            document.getElementById('zoomOutBtn').addEventListener('click', function() {
+                if (window.currentMap) {
+                    window.currentMap.zoomOut();
+                }
+            });
+            
+            document.getElementById('resetViewBtn').addEventListener('click', function() {
+                if (window.currentMap && window.currentMarker) {
+                    window.currentMap.setView([window.currentMarker.getLatLng().lat, window.currentMarker.getLatLng().lng], 10);
+                }
+            });
+            
+            // Export data button
+            document.getElementById('exportDataBtn').addEventListener('click', function() {
+                if (window.currentIPData) {
+                    const dataStr = JSON.stringify(window.currentIPData, null, 2);
+                    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                    const exportFileDefaultName = `ip_data_${window.currentIPData.ip}.json`;
+                    
+                    const linkElement = document.createElement('a');
+                    linkElement.setAttribute('href', dataUri);
+                    linkElement.setAttribute('download', exportFileDefaultName);
+                    linkElement.click();
+                }
+            });
+            
+            // Update current IP display
+            updateCurrentIP();
+        });
+        
+        function generateRandomIP() {
+            // Generate a random public IP (not in private ranges)
+            const firstOctet = Math.floor(Math.random() * 223) + 1; // 1-223 (224-239 are multicast, 240-255 reserved)
+            
+            // Avoid private IP ranges
+            let secondOctet;
+            if (firstOctet === 10) {
+                secondOctet = Math.floor(Math.random() * 255);
+            } else if (firstOctet === 172) {
+                secondOctet = Math.floor(Math.random() * 16) + 16; // 172.16-172.31
+            } else if (firstOctet === 192) {
+                secondOctet = 168;
+            } else {
+                secondOctet = Math.floor(Math.random() * 255);
+            }
+            
+            const thirdOctet = Math.floor(Math.random() * 255);
+            const fourthOctet = Math.floor(Math.random() * 255);
+            
+            return `${firstOctet}.${secondOctet}.${thirdOctet}.${fourthOctet}`;
+        }
+        
+        async function updateCurrentIP() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                document.getElementById('currentIP').textContent = `IP: ${data.ip}`;
+            } catch (error) {
+                document.getElementById('currentIP').textContent = 'IP: Unknown';
+            }
+        }
+        
+        // Global variables for map control
+        window.currentMap = null;
+        window.currentMarker = null;
+        window.currentIPData = null;
+    </script>
+</body>
+</html>

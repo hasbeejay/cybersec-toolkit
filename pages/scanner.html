@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerability Scanner | CyberSec Toolkit</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/hacker-theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="scan-line"></div>
+    
+    <header class="glitch-header">
+        <div class="container">
+            <h1 class="glitch" data-text="VULNERABILITY SCANNER">VULNERABILITY SCANNER</h1>
+            <p class="subtitle">Passive Security Analysis & Educational Scanning</p>
+        </div>
+    </header>
+
+    <nav class="terminal-nav">
+        <div class="container">
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-home"></i> DASHBOARD</a>
+                <a href="phishing.html"><i class="fas fa-fish"></i> PHISHING DETECTOR</a>
+                <a href="scanner.html"><i class="fas fa-search"></i> VULNERABILITY SCANNER</a>
+                <a href="iptracker.html"><i class="fas fa-map-marker-alt"></i> IP TRACKER</a>
+            </div>
+            <div class="system-status">
+                <span class="status-dot scanning"></span>
+                <span class="status-text">SCANNER READY</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-grid">
+            <!-- Scanner Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-radar"></i> SECURITY SCANNER</h2>
+                    <div class="card-buttons">
+                        <span class="cmd-btn red"></span>
+                        <span class="cmd-btn yellow"></span>
+                        <span class="cmd-btn green"></span>
+                    </div>
+                </div>
+                <div class="card-content">
+            
+                    
+                    <div class="input-group">
+                        <label for="domainInput" class="input-label">Target Domain or URL:</label>
+                        <input type="text" id="domainInput" class="terminal-input" 
+                               placeholder="example.com or https://example.com"
+                               value="">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Scan Options:</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 3px;">
+                                <input type="checkbox" id="scanSSL" checked> 
+                                <i class="fas fa-lock"></i> SSL/TLS Security
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 3px;">
+                                <input type="checkbox" id="scanHeaders" checked> 
+                                <i class="fas fa-shield-alt"></i> Security Headers
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 3px;">
+                                <input type="checkbox" id="scanPorts" checked> 
+                                <i class="fas fa-plug"></i> Common Ports
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 3px;">
+                                <input type="checkbox" id="scanDNS" checked> 
+                                <i class="fas fa-server"></i> DNS & Server Info
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button id="scanBtn" class="hacker-btn">
+                            <i class="fas fa-play"></i> START SCAN
+                        </button>
+                        <button id="stopBtn" class="hacker-btn" style="background: rgba(255,0,60,0.2);" disabled>
+                            <i class="fas fa-stop"></i> STOP SCAN
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="terminal-card full-width" id="progressCard" style="display: none;">
+                <div class="card-header">
+                    <h2><i class="fas fa-sync fa-spin"></i> SCAN IN PROGRESS</h2>
+                    <span id="scanStatus">Initializing...</span>
+                </div>
+                <div class="card-content">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                    </div>
+                    
+                    <div id="scanDetails" style="margin-top: 1.5rem;">
+                        <div class="scan-step" id="step1">
+                            <i class="fas fa-circle" style="color: #ff003c;"></i>
+                            <span>Validating target...</span>
+                        </div>
+                        <div class="scan-step" id="step2">
+                            <i class="fas fa-circle" style="color: #333;"></i>
+                            <span>Checking SSL/TLS...</span>
+                        </div>
+                        <div class="scan-step" id="step3">
+                            <i class="fas fa-circle" style="color: #333;"></i>
+                            <span>Analyzing headers...</span>
+                        </div>
+                        <div class="scan-step" id="step4">
+                            <i class="fas fa-circle" style="color: #333;"></i>
+                            <span>Scanning ports...</span>
+                        </div>
+                        <div class="scan-step" id="step5">
+                            <i class="fas fa-circle" style="color: #333;"></i>
+                            <span>Checking DNS...</span>
+                        </div>
+                        <div class="scan-step" id="step6">
+                            <i class="fas fa-circle" style="color: #333;"></i>
+                            <span>Compiling report...</span>
+                        </div>
+                    </div>
+                    
+                    <div id="currentCheck" style="margin-top: 1rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 3px;">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Preparing scan parameters...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-file-alt"></i> SCAN REPORT</h2>
+                    <div class="report-actions">
+                        <button id="exportBtn" class="hacker-btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;" disabled>
+                            <i class="fas fa-download"></i> EXPORT
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="resultsContainer" class="results-container">
+                        <div style="text-align: center; padding: 3rem; color: #666;">
+                            <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>No Scan Results Yet</h3>
+                            <p>Enter a domain and click "START SCAN" to begin security analysis</p>
+                        </div>
+                    </div>
+                    
+                    <div id="loading" class="loading" style="display: none;">
+                        <i class="fas fa-sync fa-spin"></i> Scanning target...
+                    </div>
+                    
+                    <div id="errorMessage" class="verdict dangerous" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Recent Scans -->
+            <div class="terminal-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> RECENT SCANS</h2>
+                </div>
+                <div class="card-content">
+                    <div class="activity-log">
+                        <div class="log-entry">
+                            <span class="log-time">[12:55:43]</span>
+                            <span class="log-type info">SCAN</span>
+                            <span class="log-msg">example.com - 2 warnings</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:50:21]</span>
+                            <span class="log-type warning">SCAN</span>
+                            <span class="log-msg">test-site.dev - Missing HSTS</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:45:09]</span>
+                            <span class="log-type danger">SCAN</span>
+                            <span class="log-msg">old-server.com - Outdated TLS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="terminal-footer">
+        <div class="container">
+            <p>
+                <i class="fas fa-shield-alt"></i> 
+                <strong>ETHICAL HACKING DISCLAIMER:</strong> 
+                Unauthorized scanning of systems you don't own is illegal. 
+                Always obtain proper authorization before security testing.
+            </p>
+            <p class="copyright">
+                Scanner powered by educational APIs and simulated analysis
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/scanner.js"></script>
+    
+    <style>
+        .warning-banner {
+            background: rgba(255,170,0,0.1);
+            border: 1px solid #ffaa00;
+            border-radius: 3px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        
+        .warning-banner i {
+            color: #ffaa00;
+            margin-top: 0.2rem;
+        }
+        
+        .scan-step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 3px;
+        }
+        
+        .scan-step.active {
+            background: rgba(255,0,60,0.1);
+            border-left: 3px solid #ff003c;
+        }
+        
+        .scan-step.completed {
+            background: rgba(0,255,136,0.1);
+            border-left: 3px solid #00ff88;
+        }
+        
+        .scan-step.completed i {
+            color: #00ff88;
+        }
+        
+        .status-dot.scanning {
+            background: #ffaa00;
+            box-shadow: 0 0 10px #ffaa00;
+            animation: pulse 1s infinite;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        #scanStatus {
+            font-size: 0.9rem;
+            color: #ffaa00;
+            font-family: 'Share Tech Mono', monospace;
+        }
+    </style>
+</body>
+</html>
